@@ -21,7 +21,8 @@ authors' site; it is linked here, not copied).
 Every simulation is computed by Bard Ermentrout's
 [XPPAUT](https://sites.pitt.edu/~phase/bard/bardware/xpp/xpp.html) through
 [pyauto-xpp](https://zetaone.github.io/pyauto-xpp/); the models can also be explored in the browser with
-[XPPAUT-Web](https://zetaone.github.io/XPPAUT-Web/).
+[XPPAUT-Web](https://zetaone.github.io/XPPAUT-Web/). It is one of the
+[Books on NLD-Computational-Neuroscience](https://zetaone.github.io/NLD-Computational-Neuroscience/).
 
 ## About this repository
 
