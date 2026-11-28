@@ -31,4 +31,4 @@ so changes go into those, not into these files. GitHub Pages publishes the `main
 
 This site was called **notebook** until 27 November 2026 (then at zetaone.github.io/notebook/).
 
-Made by Jeevan Kumar Gochhayat ([github.com/ZetaOne](https://github.com/ZetaOne)).
+Made by [JKG](https://github.com/ZetaOne) + Claude.
