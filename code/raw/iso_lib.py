@@ -71,6 +71,15 @@ v'=iapp+gl*(vl-v)+gk*w*(vk-v)-gca*minf(v)*(v-1)
 w'=lamn(v)*(ninf(v)-w)
 init v=-0.3,w=0
 """,
+    "wc": """# Wilson-Cowan (1972) E-I pair (used by the Wilson-Cowan book)
+S(x,a,th)=1/(1+exp(-a*(x-th)))-1/(1+exp(a*th))
+ke=1-1/(1+exp(ae*the))
+ki=1-1/(1+exp(ai*thi))
+e'=(-e+(ke-re*e)*S(c1*e-c2*i+p,ae,the))/taue
+i'=(-i+(ki-ri*i)*S(c3*e-c4*i+q,ai,thi))/taui
+par c1=16,c2=12,c3=15,c4=3,ae=1.3,the=4,ai=2,thi=3.7,re=1,ri=1,p=1.25,q=0,taue=1,taui=1
+init e=0.1,i=0.05
+""",
     "rhh": """# Reduced Hodgkin-Huxley model, Osinga & Moehlis (2010) eq. (4.1)
 par iapp=10,gna=120,gk=36,gl=0.3,vna=50,vk=-77,vl=-54.4,c=1
 an(v)=0.01*(v+55)/(1-exp(-(v+55)/10))

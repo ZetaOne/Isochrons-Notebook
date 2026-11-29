@@ -1,0 +1,22 @@
+{
+ "ch01_hopf": 1,
+ "ch03_liouville": 2,
+ "ch05_bundle": 1,
+ "ch05_saddle": 1,
+ "ch06_prc": 1,
+ "ch06_rhh_prc": 1,
+ "ch07_twocycles": 2,
+ "ch08_canards": 1,
+ "ch08_vdpiso": 4,
+ "ch08b_four": 1,
+ "ch08b_prc": 12,
+ "ch09_bundle": 1,
+ "ch09_sensitivity": 1,
+ "ch10_continuation": 1,
+ "ch10_mesh": 2,
+ "ch12_auto": 2,
+ "ch12_phaseplane": 2,
+ "ch12_reduction": 2,
+ "ch13_eqzoom": 3,
+ "ch14_prs": 1
+}

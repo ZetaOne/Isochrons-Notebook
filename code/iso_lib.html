@@ -611,7 +611,7 @@ footer a { color: var(--fg) }
 <div class="pagehead"><h1>iso_lib.py</h1><p></p>
 <div class="row">
 <a class="btn ghost" href="raw/iso_lib.py" download>Download</a></div></div>
-<div class="cb"><div class="cb-head"><span>iso_lib.py &middot; 438 lines</span><span class="row" style="margin:0"><button type="button" class="cb-copy">Copy</button><a href="raw/iso_lib.py" download>Download</a></span></div><div class="cb-body"><pre class="ln" aria-hidden="true">1
+<div class="cb"><div class="cb-head"><span>iso_lib.py &middot; 447 lines</span><span class="row" style="margin:0"><button type="button" class="cb-copy">Copy</button><a href="raw/iso_lib.py" download>Download</a></span></div><div class="cb-body"><pre class="ln" aria-hidden="true">1
 2
 3
 4
@@ -1048,7 +1048,16 @@ footer a { color: var(--fg) }
 435
 436
 437
-438</pre><pre><code class="language-python">&quot;&quot;&quot;Shared numerics for the isochron book.
+438
+439
+440
+441
+442
+443
+444
+445
+446
+447</pre><pre><code class="language-python">&quot;&quot;&quot;Shared numerics for the isochron book.
 
 Every trajectory is computed by XPPAUT through pyauto-xpp (``import pyxpp``):
 time integration (CVODE, tolerances 1e-10), equilibria, nullclines, periodic
@@ -1120,6 +1129,15 @@ lamn(v)=phi*cosh((v-v3)/(2*v4))
 v&#x27;=iapp+gl*(vl-v)+gk*w*(vk-v)-gca*minf(v)*(v-1)
 w&#x27;=lamn(v)*(ninf(v)-w)
 init v=-0.3,w=0
+&quot;&quot;&quot;,
+    &quot;wc&quot;: &quot;&quot;&quot;# Wilson-Cowan (1972) E-I pair (used by the Wilson-Cowan book)
+S(x,a,th)=1/(1+exp(-a*(x-th)))-1/(1+exp(a*th))
+ke=1-1/(1+exp(ae*the))
+ki=1-1/(1+exp(ai*thi))
+e&#x27;=(-e+(ke-re*e)*S(c1*e-c2*i+p,ae,the))/taue
+i&#x27;=(-i+(ki-ri*i)*S(c3*e-c4*i+q,ai,thi))/taui
+par c1=16,c2=12,c3=15,c4=3,ae=1.3,the=4,ai=2,thi=3.7,re=1,ri=1,p=1.25,q=0,taue=1,taui=1
+init e=0.1,i=0.05
 &quot;&quot;&quot;,
     &quot;rhh&quot;: &quot;&quot;&quot;# Reduced Hodgkin-Huxley model, Osinga &amp; Moehlis (2010) eq. (4.1)
 par iapp=10,gna=120,gk=36,gl=0.3,vna=50,vk=-77,vl=-54.4,c=1
