@@ -400,6 +400,147 @@ footer a { color: var(--fg) }
 .flist li a { font-family: var(--font-mono); font-weight: 600 }
 .flist li span { color: var(--muted) }
 @media (max-width: 760px) { .flist li { grid-template-columns: 1fr } }
+
+
+/* ---- the book in its cover's colours (book_theme.py): Light, Dark and System ---- */
+:root[data-theme='light'] {
+    color-scheme: light;
+    --bg: color-mix(in srgb, #1e2c3e 5%, #fbf9f3);
+    --fg: color-mix(in srgb, #1e2c3e 55%, #0b0c0a);
+    --muted: color-mix(in srgb, #1e2c3e 55%, #6a6a62);
+    --bar: color-mix(in srgb, #1e2c3e 6%, #ffffff);
+    --line: color-mix(in srgb, #1e2c3e 20%, #e9e6dc);
+    --panel-bar: color-mix(in srgb, #1e2c3e 10%, #f1efe7);
+    --panel-bar-active: color-mix(in srgb, #1e2c3e 22%, #ebe8de);
+    --accent: #1e2c3e;
+    --accent-fg: #ffffff;
+    --book-kicker: color-mix(in srgb, #dcbc6c 50%, #000000);
+    --book-link: color-mix(in srgb, #1e2c3e 80%, #dcbc6c 20%);
+    --book-side: #1e2c3e;
+    --book-side-fg: color-mix(in srgb, #dcbc6c 18%, #f4efe2);
+    --book-side-muted: color-mix(in srgb, #dcbc6c 35%, #c9c4b4);
+    --book-side-hi: #dcbc6c;
+}
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: color-mix(in srgb, #1e2c3e 38%, #0b0c0a);
+    --fg: color-mix(in srgb, #dcbc6c 10%, #ece7da);
+    --muted: color-mix(in srgb, #dcbc6c 25%, #bdb8ab);
+    --bar: color-mix(in srgb, #1e2c3e 55%, #0b0c0a);
+    --line: color-mix(in srgb, #1e2c3e 55%, #4a4a44);
+    --panel-bar: color-mix(in srgb, #1e2c3e 60%, #2a2a26);
+    --panel-bar-active: color-mix(in srgb, #1e2c3e 50%, #4a4a42);
+    --accent: #dcbc6c;
+    --accent-fg: #15140f;
+    --book-kicker: color-mix(in srgb, #dcbc6c 75%, #ffffff);
+    --book-link: color-mix(in srgb, #dcbc6c 85%, #ffffff);
+    --book-side: color-mix(in srgb, #1e2c3e 78%, #000000);
+    --book-side-fg: color-mix(in srgb, #dcbc6c 12%, #ece7da);
+    --book-side-muted: color-mix(in srgb, #dcbc6c 30%, #a8a397);
+    --book-side-hi: #dcbc6c;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme]) {
+    color-scheme: light;
+    --bg: color-mix(in srgb, #1e2c3e 5%, #fbf9f3);
+    --fg: color-mix(in srgb, #1e2c3e 55%, #0b0c0a);
+    --muted: color-mix(in srgb, #1e2c3e 55%, #6a6a62);
+    --bar: color-mix(in srgb, #1e2c3e 6%, #ffffff);
+    --line: color-mix(in srgb, #1e2c3e 20%, #e9e6dc);
+    --panel-bar: color-mix(in srgb, #1e2c3e 10%, #f1efe7);
+    --panel-bar-active: color-mix(in srgb, #1e2c3e 22%, #ebe8de);
+    --accent: #1e2c3e;
+    --accent-fg: #ffffff;
+    --book-kicker: color-mix(in srgb, #dcbc6c 50%, #000000);
+    --book-link: color-mix(in srgb, #1e2c3e 80%, #dcbc6c 20%);
+    --book-side: #1e2c3e;
+    --book-side-fg: color-mix(in srgb, #dcbc6c 18%, #f4efe2);
+    --book-side-muted: color-mix(in srgb, #dcbc6c 35%, #c9c4b4);
+    --book-side-hi: #dcbc6c;
+} }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: color-mix(in srgb, #1e2c3e 38%, #0b0c0a);
+    --fg: color-mix(in srgb, #dcbc6c 10%, #ece7da);
+    --muted: color-mix(in srgb, #dcbc6c 25%, #bdb8ab);
+    --bar: color-mix(in srgb, #1e2c3e 55%, #0b0c0a);
+    --line: color-mix(in srgb, #1e2c3e 55%, #4a4a44);
+    --panel-bar: color-mix(in srgb, #1e2c3e 60%, #2a2a26);
+    --panel-bar-active: color-mix(in srgb, #1e2c3e 50%, #4a4a42);
+    --accent: #dcbc6c;
+    --accent-fg: #15140f;
+    --book-kicker: color-mix(in srgb, #dcbc6c 75%, #ffffff);
+    --book-link: color-mix(in srgb, #dcbc6c 85%, #ffffff);
+    --book-side: color-mix(in srgb, #1e2c3e 78%, #000000);
+    --book-side-fg: color-mix(in srgb, #dcbc6c 12%, #ece7da);
+    --book-side-muted: color-mix(in srgb, #dcbc6c 30%, #a8a397);
+    --book-side-hi: #dcbc6c;
+} }
+:root[data-theme='light'], :root[data-theme='dark'], :root:not([data-theme]) {
+  --paper: var(--bg); --ink: var(--fg); --rule: var(--line); --link: var(--book-link); --accent2: var(--book-kicker) }
+:root[data-theme='light'] #side, :root[data-theme='dark'] #side, :root:not([data-theme]) #side {
+  background: var(--book-side); color: var(--book-side-fg); border-right-color: transparent;
+  --ink: var(--book-side-fg); --muted: var(--book-side-muted); --accent: var(--book-side-hi); --link: var(--book-side-hi) }
+:root[data-theme='light'] #side a:hover, :root[data-theme='dark'] #side a:hover, :root:not([data-theme]) #side a:hover { color: var(--book-side-hi) }
+:root[data-theme='light'] .deckicon, :root[data-theme='dark'] .deckicon, :root:not([data-theme]) .deckicon,
+:root[data-theme='light'] .decklink a, :root[data-theme='dark'] .decklink a, :root:not([data-theme]) .decklink a { color: var(--accent-fg) }
+:root[data-theme='light'] .part, :root[data-theme='dark'] .part, :root:not([data-theme]) .part { border-top-color: var(--book-kicker) }
+:root[data-theme='light'] main a:not([class]), :root[data-theme='dark'] main a:not([class]), :root:not([data-theme]) main a:not([class]) { color: var(--link) }
+:root[data-theme='light'] .chap-head h1 a.decklink-h, :root[data-theme='dark'] .chap-head h1 a.decklink-h,
+:root:not([data-theme]) .chap-head h1 a.decklink-h { color: var(--accent) }
+:root[data-theme='light'] .cover-title, :root[data-theme='dark'] .cover-title, :root:not([data-theme]) .cover-title { color: var(--accent) }
+
+/* ---- readability (book_theme.readable) ---- */
+:root[data-theme='light'] main .decklink a, :root[data-theme='light'] main .deckicon, :root[data-theme='dark'] main .decklink a, :root[data-theme='dark'] main .deckicon, :root:not([data-theme]) main .decklink a, :root:not([data-theme]) main .deckicon { color: var(--accent-fg) }
+:root[data-theme='light'] th, :root[data-theme='dark'] th, :root:not([data-theme]) th { background: color-mix(in srgb, var(--fg) 7%, var(--bg)); color: var(--fg) }
+:root[data-theme='light'] code, :root[data-theme='dark'] code, :root:not([data-theme]) code { background: color-mix(in srgb, var(--fg) 8%, var(--bg)); color: var(--fg) }
+:root[data-theme='light'] pre, :root[data-theme='dark'] pre, :root:not([data-theme]) pre { background: color-mix(in srgb, var(--fg) 5%, var(--bg)); color: var(--fg) }
+:root[data-theme='light'] main a:not([class]) code, :root[data-theme='dark'] main a:not([class]) code, :root:not([data-theme]) main a:not([class]) code { color: var(--link) }
+:root[data-theme='light'] .box.note, :root[data-theme='dark'] .box.note, :root:not([data-theme]) .box.note { background: color-mix(in srgb, var(--fg) 6%, var(--bg)) }
+:root[data-theme='light'] blockquote, :root[data-theme='dark'] blockquote, :root:not([data-theme]) blockquote { background: color-mix(in srgb, var(--book-kicker) 9%, var(--bg)); color: var(--fg) }
+:root[data-theme='light'] .animtag, :root[data-theme='dark'] .animtag, :root:not([data-theme]) .animtag { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); color: var(--fg) }
+:root[data-theme='light'] a.code, :root[data-theme='dark'] a.code, :root:not([data-theme]) a.code { background: color-mix(in srgb, var(--fg) 9%, var(--bg)); color: var(--fg) }
+:root[data-theme='light'] .cb pre, :root[data-theme='light'] .cb code, :root[data-theme='dark'] .cb pre, :root[data-theme='dark'] .cb code, :root:not([data-theme]) .cb pre, :root:not([data-theme]) .cb code { background: var(--cb-bg); color: var(--cb-fg) }
+:root[data-theme='light'] span.row a, :root[data-theme='dark'] span.row a, :root:not([data-theme]) span.row a { color: var(--cb-headfg); text-decoration: underline }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) main .decklink a, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) main .deckicon { color: var(--accent-fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) th { background: color-mix(in srgb, var(--fg) 7%, var(--bg)); color: var(--fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) code { background: color-mix(in srgb, var(--fg) 8%, var(--bg)); color: var(--fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) pre { background: color-mix(in srgb, var(--fg) 5%, var(--bg)); color: var(--fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) main a:not([class]) code { color: var(--link) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .box.note { background: color-mix(in srgb, var(--fg) 6%, var(--bg)) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) blockquote { background: color-mix(in srgb, var(--book-kicker) 9%, var(--bg)); color: var(--fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .animtag { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); color: var(--fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) a.code { background: color-mix(in srgb, var(--fg) 9%, var(--bg)); color: var(--fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .cb pre, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .cb code { background: var(--cb-bg); color: var(--cb-fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) span.row a { color: var(--cb-headfg); text-decoration: underline }
+:root[data-code='light'] .cb-body pre.ln { color: #6e7781 }
+:root[data-code='dark'] .cb-body pre.ln { color: #9198a1 }
+:root[data-code='light'] .token.number, :root[data-code='light'] .token.boolean { color: #0a7a52 }
+.cb-head a, .cb-head .row a { color: var(--cb-headfg); text-decoration: underline }
+
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) { --muted: color-mix(in srgb, var(--fg) 92%, var(--bg)); --accent2: color-mix(in srgb, #c0407a 32%, var(--fg));
+  --book-strong: color-mix(in srgb, var(--accent) 30%, var(--fg)) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) #side .tocnum, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .side-title, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .tocnum, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .secnum, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) #side a:hover { color: var(--book-strong) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .deckicon, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .decklink a { background: color-mix(in srgb, var(--accent) 72%, #000); color: #fff }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .animtag { color: var(--fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .kicker, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .pkick, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) main a:not([class]), :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) main p a:not([class]) { color: var(--book-strong) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) main p.decklink a:not([class]) { color: #fff }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .ckick, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) a.kt, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) a.kopen, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) main a:not([class]) code { color: var(--book-strong) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) span.row a:not([class]) { color: var(--cb-headfg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .box-label { opacity: 1 }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .btn:not(.ghost) { background: color-mix(in srgb, var(--accent) 72%, #000); border-color: color-mix(in srgb, var(--accent) 72%, #000); color: #fff }
+.dpanel .seg button[aria-checked='true'] small, .dpanel .seg small { color: inherit; opacity: .85 }
+
+/* ---- "Read the book": a gentle pulse that invites the reader in (stops on hover and for reduced motion) ---- */
+.read-pulse { position: relative; animation: read-pulse 2.4s ease-out infinite }
+.read-pulse:hover, .read-pulse:focus-visible { animation: none }
+@keyframes read-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); transform: scale(1) }
+  12% { transform: scale(1.035) }
+  24% { transform: scale(1) }
+  70% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--accent) 0%, transparent) }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent) }
+}
+@media (prefers-reduced-motion: reduce) { .read-pulse { animation: none } }
 </style>
 
 </head><body>
@@ -834,4 +975,5 @@ for (const b of document.querySelectorAll('.cb-copy')) b.addEventListener('click
 </script>
 
 
+<script src="../disclaimer.js" data-key="isochrons" data-mode="strip" data-report="https://github.com/ZetaOne/Isochrons-Notebook/issues" defer></script>
 </body></html>

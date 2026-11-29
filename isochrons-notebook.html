@@ -104,8 +104,10 @@ figure.missing .ph { padding: 3rem 1rem; background: repeating-linear-gradient(4
 }
 
 @page { size: A4; margin: 20mm 18mm 20mm 18mm;
-  @bottom-center { content: counter(page); font: 10pt Georgia, serif; color: #777; } }
-@page :first { @bottom-center { content: none; } }
+  @bottom-left { content: "\25B6  Animations and slide decks play only in the online book: zetaone.github.io/Isochrons-Notebook";
+    font: 7.2pt/1.2 system-ui, sans-serif; color: #8a5a10; vertical-align: middle; width: 86%; }
+  @bottom-right { content: counter(page); font: 10pt Georgia, serif; color: #777; } }
+@page :first { @bottom-right { content: none; } }
 @media print {
   body { background: white; font-size: 10.6pt; line-height: 1.5; }
   #side, .decklink { display: none !important; }
@@ -127,6 +129,15 @@ figure.missing .ph { padding: 3rem 1rem; background: repeating-linear-gradient(4
   a { color: inherit; }
   a.code { display: none; }
   .animtag { display: none; }
+}
+
+/* the disclaimer: on the PDF's title page only (on screen the site shows it as a card or a note) */
+.cover-note { display: none }
+@media print {
+  .cover-note { display: block; margin: 1.6rem auto 0; max-width: 34rem; padding: .8rem 1.1rem; border: 1px solid #c9cdd2;
+    border-left: 4px solid var(--accent2); border-radius: 6px; font-size: 9.6pt; line-height: 1.45; text-align: left; color: #333 }
+  .cover-note p { margin: 0 0 .5em }
+  .cover-note-h { font: 600 8.5pt/1.2 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent2); margin-bottom: .45rem }
 }
 </style>
 <script>
@@ -467,7 +478,7 @@ code, pre, kbd, samp { font-family: var(--font-mono) }
 body { font-size: 1.0625rem }
 :root[data-font='system'] body, :root:not([data-font]) body { font-family: Charter, 'Bitstream Charter', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif }
 #side { font-size: .875rem }
-main img { background: #fff; border-radius: 4px }
+main img { border-radius: 4px }   /* figures are transparent, in a light and a dark version */
 main table { display: block; max-width: 100%; overflow-x: auto }
 
 
@@ -483,7 +494,7 @@ main table { display: block; max-width: 100%; overflow-x: auto }
     --panel-bar-active: color-mix(in srgb, #1e2c3e 22%, #ebe8de);
     --accent: #1e2c3e;
     --accent-fg: #ffffff;
-    --book-kicker: color-mix(in srgb, #dcbc6c 58%, #000000);
+    --book-kicker: color-mix(in srgb, #dcbc6c 50%, #000000);
     --book-link: color-mix(in srgb, #1e2c3e 80%, #dcbc6c 20%);
     --book-side: #1e2c3e;
     --book-side-fg: color-mix(in srgb, #dcbc6c 18%, #f4efe2);
@@ -494,7 +505,7 @@ main table { display: block; max-width: 100%; overflow-x: auto }
     color-scheme: dark;
     --bg: color-mix(in srgb, #1e2c3e 38%, #0b0c0a);
     --fg: color-mix(in srgb, #dcbc6c 10%, #ece7da);
-    --muted: color-mix(in srgb, #dcbc6c 25%, #a39e92);
+    --muted: color-mix(in srgb, #dcbc6c 25%, #bdb8ab);
     --bar: color-mix(in srgb, #1e2c3e 55%, #0b0c0a);
     --line: color-mix(in srgb, #1e2c3e 55%, #4a4a44);
     --panel-bar: color-mix(in srgb, #1e2c3e 60%, #2a2a26);
@@ -519,7 +530,7 @@ main table { display: block; max-width: 100%; overflow-x: auto }
     --panel-bar-active: color-mix(in srgb, #1e2c3e 22%, #ebe8de);
     --accent: #1e2c3e;
     --accent-fg: #ffffff;
-    --book-kicker: color-mix(in srgb, #dcbc6c 58%, #000000);
+    --book-kicker: color-mix(in srgb, #dcbc6c 50%, #000000);
     --book-link: color-mix(in srgb, #1e2c3e 80%, #dcbc6c 20%);
     --book-side: #1e2c3e;
     --book-side-fg: color-mix(in srgb, #dcbc6c 18%, #f4efe2);
@@ -530,7 +541,7 @@ main table { display: block; max-width: 100%; overflow-x: auto }
     color-scheme: dark;
     --bg: color-mix(in srgb, #1e2c3e 38%, #0b0c0a);
     --fg: color-mix(in srgb, #dcbc6c 10%, #ece7da);
-    --muted: color-mix(in srgb, #dcbc6c 25%, #a39e92);
+    --muted: color-mix(in srgb, #dcbc6c 25%, #bdb8ab);
     --bar: color-mix(in srgb, #1e2c3e 55%, #0b0c0a);
     --line: color-mix(in srgb, #1e2c3e 55%, #4a4a44);
     --panel-bar: color-mix(in srgb, #1e2c3e 60%, #2a2a26);
@@ -553,10 +564,63 @@ main table { display: block; max-width: 100%; overflow-x: auto }
 :root[data-theme='light'] .deckicon, :root[data-theme='dark'] .deckicon, :root:not([data-theme]) .deckicon,
 :root[data-theme='light'] .decklink a, :root[data-theme='dark'] .decklink a, :root:not([data-theme]) .decklink a { color: var(--accent-fg) }
 :root[data-theme='light'] .part, :root[data-theme='dark'] .part, :root:not([data-theme]) .part { border-top-color: var(--book-kicker) }
-:root[data-theme='light'] main a, :root[data-theme='dark'] main a, :root:not([data-theme]) main a { color: var(--link) }
+:root[data-theme='light'] main a:not([class]), :root[data-theme='dark'] main a:not([class]), :root:not([data-theme]) main a:not([class]) { color: var(--link) }
 :root[data-theme='light'] .chap-head h1 a.decklink-h, :root[data-theme='dark'] .chap-head h1 a.decklink-h,
 :root:not([data-theme]) .chap-head h1 a.decklink-h { color: var(--accent) }
 :root[data-theme='light'] .cover-title, :root[data-theme='dark'] .cover-title, :root:not([data-theme]) .cover-title { color: var(--accent) }
+
+/* ---- readability (book_theme.readable) ---- */
+:root[data-theme='light'] main .decklink a, :root[data-theme='light'] main .deckicon, :root[data-theme='dark'] main .decklink a, :root[data-theme='dark'] main .deckicon, :root:not([data-theme]) main .decklink a, :root:not([data-theme]) main .deckicon { color: var(--accent-fg) }
+:root[data-theme='light'] th, :root[data-theme='dark'] th, :root:not([data-theme]) th { background: color-mix(in srgb, var(--fg) 7%, var(--bg)); color: var(--fg) }
+:root[data-theme='light'] code, :root[data-theme='dark'] code, :root:not([data-theme]) code { background: color-mix(in srgb, var(--fg) 8%, var(--bg)); color: var(--fg) }
+:root[data-theme='light'] pre, :root[data-theme='dark'] pre, :root:not([data-theme]) pre { background: color-mix(in srgb, var(--fg) 5%, var(--bg)); color: var(--fg) }
+:root[data-theme='light'] main a:not([class]) code, :root[data-theme='dark'] main a:not([class]) code, :root:not([data-theme]) main a:not([class]) code { color: var(--link) }
+:root[data-theme='light'] .box.note, :root[data-theme='dark'] .box.note, :root:not([data-theme]) .box.note { background: color-mix(in srgb, var(--fg) 6%, var(--bg)) }
+:root[data-theme='light'] blockquote, :root[data-theme='dark'] blockquote, :root:not([data-theme]) blockquote { background: color-mix(in srgb, var(--book-kicker) 9%, var(--bg)); color: var(--fg) }
+:root[data-theme='light'] .animtag, :root[data-theme='dark'] .animtag, :root:not([data-theme]) .animtag { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); color: var(--fg) }
+:root[data-theme='light'] a.code, :root[data-theme='dark'] a.code, :root:not([data-theme]) a.code { background: color-mix(in srgb, var(--fg) 9%, var(--bg)); color: var(--fg) }
+:root[data-theme='light'] .cb pre, :root[data-theme='light'] .cb code, :root[data-theme='dark'] .cb pre, :root[data-theme='dark'] .cb code, :root:not([data-theme]) .cb pre, :root:not([data-theme]) .cb code { background: var(--cb-bg); color: var(--cb-fg) }
+:root[data-theme='light'] span.row a, :root[data-theme='dark'] span.row a, :root:not([data-theme]) span.row a { color: var(--cb-headfg); text-decoration: underline }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) main .decklink a, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) main .deckicon { color: var(--accent-fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) th { background: color-mix(in srgb, var(--fg) 7%, var(--bg)); color: var(--fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) code { background: color-mix(in srgb, var(--fg) 8%, var(--bg)); color: var(--fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) pre { background: color-mix(in srgb, var(--fg) 5%, var(--bg)); color: var(--fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) main a:not([class]) code { color: var(--link) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .box.note { background: color-mix(in srgb, var(--fg) 6%, var(--bg)) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) blockquote { background: color-mix(in srgb, var(--book-kicker) 9%, var(--bg)); color: var(--fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .animtag { background: color-mix(in srgb, var(--accent) 18%, var(--bg)); color: var(--fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) a.code { background: color-mix(in srgb, var(--fg) 9%, var(--bg)); color: var(--fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .cb pre, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .cb code { background: var(--cb-bg); color: var(--cb-fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) span.row a { color: var(--cb-headfg); text-decoration: underline }
+:root[data-code='light'] .cb-body pre.ln { color: #6e7781 }
+:root[data-code='dark'] .cb-body pre.ln { color: #9198a1 }
+:root[data-code='light'] .token.number, :root[data-code='light'] .token.boolean { color: #0a7a52 }
+.cb-head a, .cb-head .row a { color: var(--cb-headfg); text-decoration: underline }
+
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) { --muted: color-mix(in srgb, var(--fg) 92%, var(--bg)); --accent2: color-mix(in srgb, #c0407a 32%, var(--fg));
+  --book-strong: color-mix(in srgb, var(--accent) 30%, var(--fg)) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) #side .tocnum, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .side-title, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .tocnum, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .secnum, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) #side a:hover { color: var(--book-strong) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .deckicon, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .decklink a { background: color-mix(in srgb, var(--accent) 72%, #000); color: #fff }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .animtag { color: var(--fg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .kicker, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .pkick, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) main a:not([class]), :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) main p a:not([class]) { color: var(--book-strong) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) main p.decklink a:not([class]) { color: #fff }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .ckick, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) a.kt, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) a.kopen, :root[data-theme]:not([data-theme='light']):not([data-theme='dark']) main a:not([class]) code { color: var(--book-strong) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) span.row a:not([class]) { color: var(--cb-headfg) }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .box-label { opacity: 1 }
+:root[data-theme]:not([data-theme='light']):not([data-theme='dark']) .btn:not(.ghost) { background: color-mix(in srgb, var(--accent) 72%, #000); border-color: color-mix(in srgb, var(--accent) 72%, #000); color: #fff }
+.dpanel .seg button[aria-checked='true'] small, .dpanel .seg small { color: inherit; opacity: .85 }
+
+/* ---- "Read the book": a gentle pulse that invites the reader in (stops on hover and for reduced motion) ---- */
+.read-pulse { position: relative; animation: read-pulse 2.4s ease-out infinite }
+.read-pulse:hover, .read-pulse:focus-visible { animation: none }
+@keyframes read-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); transform: scale(1) }
+  12% { transform: scale(1.035) }
+  24% { transform: scale(1) }
+  70% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--accent) 0%, transparent) }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent) }
+}
+@media (prefers-reduced-motion: reduce) { .read-pulse { animation: none } }
 </style>
 <link rel="stylesheet" href="reader.css">
 </head><body>
@@ -568,6 +632,13 @@ main table { display: block; max-width: 100%; overflow-x: auto }
   <p class="cover-sub">From limit cycles to the global isochrons of a neuron: a guided reading of Osinga & Moehlis (2010)</p>
   <div class="cover-art"><img src="figs/cover.svg" alt=""></div>
   <p class="cover-meta">Companion to H. M. Osinga and J. Moehlis, “Continuation-based computation of global isochrons”, SIAM J. Appl. Dyn. Syst. 9 (2010) 1201–1228. Every simulation in this book is computed by XPPAUT through pyauto-xpp; the code behind each figure is one click away.</p>
+  <aside class="cover-note"><div class="cover-note-h">A note before you read</div>
+    <p>I made these notebooks to teach myself topics I found hard. I come from a pure biology background, and writing them,
+    working through the papers with Claude (an AI assistant) as my study partner, was how I learned.</p>
+    <p>Nothing here has been checked by experts in the field: only by me and Claude. There will be mistakes, simplifications
+    and gaps, and I can't take responsibility for them. Please treat these as one learner's notes, not as an authority, and
+    go to the original papers for anything that matters.</p>
+    <p>If you spot an error, I'd be glad to hear about it (report a problem on GitHub: <a href="https://github.com/ZetaOne/Isochrons-Notebook/issues">github.com/ZetaOne/Isochrons-Notebook/issues</a>).</p></aside>
 </section>
 <section class="toc-page"><h1>Contents</h1><ol class="toc big"><li class="toc-part"><a href="#part1">Oscillators and Phase</a><ol><li><a href="#ch01"><span class="tocnum">1</span> Flows, Phase Portraits and Limit Cycles</a></li><li><a href="#ch02"><span class="tocnum">2</span> A Periodic Orbit Is a Clock</a></li><li><a href="#ch03"><span class="tocnum">3</span> How Stable Is a Cycle?</a></li><li><a href="#ch04"><span class="tocnum">4</span> Asymptotic Phase and Isochrons</a></li></ol></li><li class="toc-part"><a href="#part2">The Geometry of Isochrons</a><ol><li><a href="#ch05"><span class="tocnum">5</span> Stable Manifolds and Foliations</a></li><li><a href="#ch06"><span class="tocnum">6</span> Phase Response Curves</a></li><li><a href="#ch07"><span class="tocnum">7</span> Phaseless Sets</a></li><li><a href="#ch08"><span class="tocnum">8</span> Slow–Fast Systems</a></li><li><a href="#ch08b"><span class="tocnum">9</span> Four Oscillators, One Method</a></li></ol></li><li class="toc-part"><a href="#part3">The Paper</a><ol><li><a href="#ch09"><span class="tocnum">10</span> Computing Isochrons: The Problem</a></li><li><a href="#ch10"><span class="tocnum">11</span> Numerical Continuation in a Nutshell</a></li><li><a href="#ch11"><span class="tocnum">12</span> The Osinga–Moehlis Method</a></li><li><a href="#ch12"><span class="tocnum">13</span> The Reduced Hodgkin–Huxley Model</a></li><li><a href="#ch13"><span class="tocnum">14</span> The Global Isochrons of a Neuron</a></li><li><a href="#ch14"><span class="tocnum">15</span> What It Means and What Came Next</a></li></ol></li><li class="toc-part"><a href="#appx">Tools and Reference</a><ol><li><a href="#appA"><span class="tocnum">A</span> Linear Algebra Toolkit</a></li><li><a href="#appB"><span class="tocnum">B</span> The Code</a></li><li><a href="#appC"><span class="tocnum">C</span> Notation and Reading List</a></li></ol></li></ol></section>
 <section class="part" id="part1"><div class="part-kicker">Part I</div><h1 class="part-title">Oscillators and Phase</h1><p class="part-blurb">What a limit cycle is, why it behaves like a clock, how its stability is measured, and how the clock's reading (phase) can be extended to points that are not on the cycle. This part ends with the definition of an isochron.</p></section><section class="chapter" id="ch01"><header class="chap-head"><div class="chap-kicker">Chapter 1</div><h1><a class="decklink-h" href="decks/ch01/isochron-ch01_deck.html" target="_blank" title="Open the slide deck for this chapter">Flows, Phase Portraits and Limit Cycles<span class="deckicon"> ▶ slides</span></a></h1><p class="chap-sub">A fast recap of planar dynamics, ending at the Hopf bifurcation</p></header><p>A neuron that fires regularly is a clock. Every few milliseconds its membrane voltage shoots up, falls back, recovers and shoots up again. Now give it a brief jolt of current. It may fire a little earlier, or a little later, or hardly change at all. Which one happens depends on <em>when</em> in its cycle the jolt arrives, and on <em>where</em> the jolt pushes it.</p>
@@ -6937,5 +7008,23 @@ c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></spa
   document.addEventListener('pointerdown', e => { for (const d of menus()) if (d.open && !d.contains(e.target)) d.open = false });
 })();
 </script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const D = new Set(["ch01_blob.gif", "ch01_blob_still.png", "ch01_fhn.png", "ch01_fhn.svg", "ch01_hopf.png", "ch01_hopf.svg", "ch01_linear.png", "ch01_linear.svg", "ch01_polar.png", "ch01_polar.svg", "ch02_circle.png", "ch02_circle.svg", "ch02_markers.gif", "ch02_markers_still.png", "ch02_speed.png", "ch02_speed.svg", "ch03_liouville.png", "ch03_liouville.svg", "ch03_monodromy.gif", "ch03_monodromy_still.png", "ch03_returnmap.png", "ch03_returnmap.svg", "ch03_section.gif", "ch03_section_still.png", "ch04_cloud.gif", "ch04_cloud_still.png", "ch04_def.gif", "ch04_def_still.png", "ch04_radial_spiral.png", "ch04_radial_spiral.svg", "ch04_vdp.png", "ch04_vdp.svg", "ch05_bundle.png", "ch05_bundle.svg", "ch05_iterates.png", "ch05_iterates.svg", "ch05_saddle.png", "ch05_saddle.svg", "ch06_gradient.png", "ch06_gradient.svg", "ch06_kick.gif", "ch06_kick_still.png", "ch06_prc.png", "ch06_prc.svg", "ch06_rhh_prc.png", "ch06_rhh_prc.svg", "ch06_types.png", "ch06_types.svg", "ch07_noise.png", "ch07_noise.svg", "ch07_twocycles.png", "ch07_twocycles.svg", "ch07_vdpzoom.png", "ch07_vdpzoom.svg", "ch08_canards.png", "ch08_canards.svg", "ch08_relaxation.png", "ch08_relaxation.svg", "ch08_slowmanifolds.png", "ch08_slowmanifolds.svg", "ch08_vdpiso.png", "ch08_vdpiso.svg", "ch08b_four.png", "ch08b_four.svg", "ch08b_prc.png", "ch08b_prc.svg", "ch09_backward.png", "ch09_backward.svg", "ch09_bundle.png", "ch09_bundle.svg", "ch09_sensitivity.png", "ch09_sensitivity.svg", "ch10_continuation.png", "ch10_continuation.svg", "ch10_mesh.png", "ch10_mesh.svg", "ch10_step.png", "ch10_step.svg", "ch11_grow.gif", "ch11_grow_still.png", "ch11_segments.png", "ch11_segments.svg", "ch11_twist.png", "ch11_twist.svg", "ch11_validate.png", "ch11_validate.svg", "ch12_auto.png", "ch12_auto.svg", "ch12_phaseplane.png", "ch12_phaseplane.svg", "ch12_reduction.png", "ch12_reduction.svg", "ch12_timescales.png", "ch12_timescales.svg", "ch13_arclength.png", "ch13_arclength.svg", "ch13_basepoints.png", "ch13_basepoints.svg", "ch13_eqzoom.png", "ch13_eqzoom.svg", "ch13_foliation.gif", "ch13_foliation_still.png", "ch13_iso100.png", "ch13_iso100.svg", "ch13_left.png", "ch13_left.svg", "ch13_wide.png", "ch13_wide.svg", "ch14_fhn.png", "ch14_fhn.svg", "ch14_fourier.png", "ch14_fourier.svg", "ch14_prs.png", "ch14_prs.svg"]);
+  const imgs = [...document.querySelectorAll('img[src^="figs/"]')].filter(i => D.has(i.getAttribute('src').slice(5)));
+  imgs.forEach(i => i.dataset.light = i.getAttribute('src'));
+  const apply = () => {
+    const dark = getComputedStyle(document.documentElement).colorScheme.split(' ')[0] === 'dark';
+    for (const i of imgs) {
+      const s = dark ? 'figs/dark/' + i.dataset.light.slice(5) : i.dataset.light;
+      if (i.getAttribute('src') !== s) i.setAttribute('src', s);
+    }
+  };
+  apply();
+  new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', apply);
+});
+</script>
 <script src="reader.js"></script>
+<script src="disclaimer.js" data-key="isochrons" data-mode="strip" data-report="https://github.com/ZetaOne/Isochrons-Notebook/issues" defer></script>
 </body></html>
